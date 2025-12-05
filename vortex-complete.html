@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Sports - Galeria de Imagens</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.25rem;
+        }
+
+        .logo-subtitle {
+            font-size: 0.875rem;
+            color: #93c5fd;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: right;
+            font-size: 0.875rem;
+            color: #cbd5e1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .main-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-subtitle {
+            color: #cbd5e1;
+        }
+
+        /* Carrossel */
+        .carousel-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .carousel-container {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #1e293b;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-images {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.7s ease-in-out;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.7) 0%, transparent 100%);
+        }
+
+        /* Botões de Navegação */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: #0f172a;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .carousel-container:hover .carousel-btn {
+            opacity: 1;
+        }
+
+        .carousel-btn:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn-prev {
+            left: 1rem;
+        }
+
+        .carousel-btn-next {
+            right: 1rem;
+        }
+
+        /* Indicadores */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .indicator {
+            height: 0.5rem;
+            width: 0.5rem;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            width: 2rem;
+            background: #fff;
+        }
+
+        .indicator:hover {
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        /* Contador */
+        .carousel-counter {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            z-index: 10;
+        }
+
+        /* Controles */
+        .carousel-controls {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .control-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .control-btn.paused {
+            background: #475569;
+        }
+
+        .control-btn.paused:hover {
+            background: #334155;
+        }
+
+        /* Footer Info */
+        .footer-info {
+            margin-top: 3rem;
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .footer-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-label {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .footer-value {
+            font-weight: 500;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .contact-info {
+                display: none;
+            }
+
+            .logo-title {
+                font-size: 1.5rem;
+            }
+
+            .main-title {
+                font-size: 1.75rem;
+            }
+
+            .carousel-btn {
+                opacity: 1;
+                padding: 0.5rem;
+            }
+
+            .carousel-counter {
+                font-size: 0.75rem;
+                padding: 0.375rem 0.75rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com Logo -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-text">
+                        <h1 class="logo-title">VORTEX SPORTS</h1>
+                        <p class="logo-subtitle">Performance & Excellence</p>
+                    </div>
+                </div>
+                
+                <!-- Informações de Contato -->
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>vortexsports@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <span>(11) 98570-7807</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Título -->
+            <div class="title-section">
+                <h2 class="main-title">Galeria de Imagens</h2>
+                <p class="main-subtitle">Descubra o mundo do esporte e performance</p>
+            </div>
+
+            <!-- Carrossel -->
+            <div class="carousel-wrapper">
+                <!-- Container do Carrossel -->
+                <div class="carousel-container">
+                    <!-- Imagens -->
+                    <div class="carousel-images" id="carouselImages">
+                        <!-- As imagens serão inseridas aqui pelo JavaScript -->
+                    </div>
+
+                    <!-- Botões de Navegação -->
+                    <button class="carousel-btn carousel-btn-prev" id="prevBtn" aria-label="Imagem anterior">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <button class="carousel-btn carousel-btn-next" id="nextBtn" aria-label="Próxima imagem">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <!-- Indicadores -->
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <!-- Os indicadores serão inseridos aqui pelo JavaScript -->
+                    </div>
+
+                    <!-- Contador -->
+                    <div class="carousel-counter" id="carouselCounter">
+                        1 / 4
+                    </div>
+                </div>
+
+                <!-- Controles Abaixo do Carrossel -->
+                <div class="carousel-controls">
+                    <button class="control-btn" id="autoplayBtn">
+                        ⏸ Pausar Automático
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="footer-info">
+                <div class="footer-grid">
+                    <div class="footer-item">
+                        <div class="footer-icon">📧</div>
+                        <p class="footer-label">Email</p>
+                        <p class="footer-value">vortexsports@gmail.com</p>
+                    </div>
+                    <div class="footer-item">
+                        <div class="footer-icon">📞</div>
+                        <p class="footer-label">Telefone</p>
+                        <p class="footer-value">(11) 98570-7807</p>
+                    </div>
+                    <div class="footer-item">
+                        <div class="footer-icon">📍</div>
+                        <p class="footer-label">Endereço</p>
+                        <p class="footer-value">R. 6563 Maitê Alameda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+
+
+        const images = [
+            {
+                url: "https://images.unsplash.com/photo-1609601242635-5c9678e15f20",
+                alt: "Atleta correndo"
+            },
+            {
+                url: "https://img.olympics.com/images/image/private/t_social_share_thumb/f_auto/primary/hiuf5ahd3cbhr11q6m5m",
+                alt: "Treino em grupo"
+            },
+            {
+                url: "https://cdn.prod.website-files.com/6406a66f46e84b75b54a45bc/6416222f6288395a7c1ddd4b_studio-wide-angle.jpg",
+                alt: "academia"
+            },
+            {
+                url: "https://plus.unsplash.com/premium_photo-1661301079739-1ed4a315e4c8",
+                alt: "Academia"
+            }
+        ];
+
+        // ========================================
+        // VARIÁVEIS GLOBAIS
+        // ========================================
+        let currentIndex = 0;
+        let isAutoPlaying = true;
+        let autoplayInterval;
+
+        // ========================================
+        // ELEMENTOS DO DOM
+        // ========================================
+        const carouselImages = document.getElementById('carouselImages');
+        const carouselIndicators = document.getElementById('carouselIndicators');
+        const carouselCounter = document.getElementById('carouselCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const autoplayBtn = document.getElementById('autoplayBtn');
+
+        // ========================================
+        // FUNÇÕES PRINCIPAIS
+        // ========================================
+
+        // Inicializar o carrossel
+        function initCarousel() {
+            renderImages();
+            renderIndicators();
+            updateCarousel();
+            startAutoplay();
+        }
+
+        // Renderizar as imagens
+        function renderImages() {
+            carouselImages.innerHTML = '';
+            
+            images.forEach((image, index) => {
+                const slide = document.createElement('div');
+                slide.className = `carousel-slide ${index === 0 ? 'active' : ''}`;
+                
+                slide.innerHTML = `
+                    <img src="${image.url}" alt="${image.alt}">
+                    <div class="carousel-overlay"></div>
+                `;
+                
+                carouselImages.appendChild(slide);
+            });
+        }
+
+        // Renderizar os indicadores
+        function renderIndicators() {
+            carouselIndicators.innerHTML = '';
+            
+            images.forEach((_, index) => {
+                const indicator = document.createElement('button');
+                indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+                indicator.setAttribute('aria-label', `Ir para imagem ${index + 1}`);
+                indicator.addEventListener('click', () => goToSlide(index));
+                
+                carouselIndicators.appendChild(indicator);
+            });
+        }
+
+        // Atualizar o carrossel
+        function updateCarousel() {
+            // Atualizar slides
+            const slides = document.querySelectorAll('.carousel-slide');
+            slides.forEach((slide, index) => {
+                if (index === currentIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            
+            // Atualizar indicadores
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+            
+            // Atualizar contador
+            carouselCounter.textContent = `${currentIndex + 1} / ${images.length}`;
+        }
+
+        // Ir para o slide anterior
+        function goToPrevious() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateCarousel();
+            stopAutoplay();
+        }
+
+        // Ir para o próximo slide
+        function goToNext() {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateCarousel();
+        }
+
+        // Ir para um slide específico
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+            stopAutoplay();
+        }
+
+        // Iniciar reprodução automática
+        function startAutoplay() {
+            if (isAutoPlaying) {
+                autoplayInterval = setInterval(goToNext, 4000);
+                autoplayBtn.textContent = '⏸ Pausar Automático';
+                autoplayBtn.classList.remove('paused');
+            }
+        }
+
+        // Parar reprodução automática
+        function stopAutoplay() {
+            clearInterval(autoplayInterval);
+            isAutoPlaying = false;
+            autoplayBtn.textContent = '▶ Reproduzir Automático';
+            autoplayBtn.classList.add('paused');
+        }
+
+        // Alternar reprodução automática
+        function toggleAutoplay() {
+            if (isAutoPlaying) {
+                stopAutoplay();
+            } else {
+                isAutoPlaying = true;
+                startAutoplay();
+            }
+        }
+
+        // ========================================
+        // EVENT LISTENERS
+        // ========================================
+        prevBtn.addEventListener('click', goToPrevious);
+        nextBtn.addEventListener('click', goToNext);
+        autoplayBtn.addEventListener('click', toggleAutoplay);
+
+        // Suporte para teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                goToPrevious();
+            } else if (e.key === 'ArrowRight') {
+                goToNext();
+            } else if (e.key === ' ') {
+                e.preventDefault();
+                toggleAutoplay();
+            }
+        });
+
+        // Pausar autoplay ao passar o mouse
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => {
+            if (isAutoPlaying) {
+                clearInterval(autoplayInterval);
+            }
+        });
+
+        carouselContainer.addEventListener('mouseleave', () => {
+            if (isAutoPlaying) {
+                startAutoplay();
+            }
+        });
+
+        // ========================================
+        // INICIALIZAÇÃO
+        // ========================================
+        // Iniciar o carrossel quando a página carregar
+        document.addEventListener('DOMContentLoaded', initCarousel);
+    </script>
+</body>
+</html>
